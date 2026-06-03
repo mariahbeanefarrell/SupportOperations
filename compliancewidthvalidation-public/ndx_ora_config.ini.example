@@ -1,0 +1,26 @@
+[ndx_ora]
+# Quarterly Nasdaq Options Regulatory Alert (ORA) for NDX intraday bid-ask width exceptions.
+# When a new ORA is published, update the fields below and re-run the script.
+# The ora_url field is for human reference only -- the script does not download it.
+ora_id = ORA2026-18
+ora_url = https://www.nasdaqtrader.com/MicroNews.aspx?id=ORA2026-18
+effective_date = 2026-03-23
+expiry_date = 2026-06-18
+# Applies to all Nasdaq-family exchanges tracked by this script
+applies_to = PHLX, ISE, GEMX
+# Symbols covered by this ORA
+symbols = NDX
+# MaxDaysToExpiration for all tiers (365 aligns with the ORA long-dated exemption >= 12 months)
+max_days_to_expiration = 365
+# Intraday electronic quote tiers: "max_width [min_bid]" per line.
+# The first tier has no min_bid (covers bids from $0 up to the next tier's min_bid).
+# AIP is validated against the first (most conservative) tier only;
+# the compliance monitor config is validated against all tiers.
+intraday_tiers =
+    20
+    50 199.9
+    80 399.9
+    200 799.9
+    400 1199.9
+    600 1599.9
+    800 3199.9

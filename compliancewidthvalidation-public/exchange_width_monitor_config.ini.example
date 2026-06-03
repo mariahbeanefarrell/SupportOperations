@@ -1,0 +1,65 @@
+[email]
+sender = monitor@yourcompany.com
+# Comma-separated list of recipients
+recipients = compliance@yourcompany.com
+smtp_server = smtp.yourcompany.com
+smtp_port = 587
+# Set to true once your SMTP relay is reachable from this machine
+email_enabled = true
+# When email_enabled = false, report and attachments are written here instead
+local_output_dir = ./output
+# Downloaded exchange Excel files are archived here with YYYYMMDD suffix; deleted after 7 days
+excel_archive_dir = ./output/excel_archives
+
+[database]
+# SQL Server hostname or DSN
+server = YOUR_SQL_SERVER
+# Database containing AlgorithmInstance / AlgorithmInstanceParameters / UserAuthorization /
+# InstanceLocationMapping_v (adapt table names in the script to match your schema)
+name = YOUR_TRADE_DB
+# Second database containing the asset/underlying symbol lookup (AssetMapping_v).
+# Set to the same value as name if your schema is single-database.
+aux_db_name = YOUR_ASSET_DB
+user = db_readonly_user
+password = YOUR_DB_PASSWORD
+
+[exchange]
+# These are public regulatory documents published by each exchange.
+miax_excel_url = https://www.miaxglobal.com/miax_options_max_valid_qte_width_following_opng_option_classes_in_effect.xlsx
+emrld_excel_url = https://www.miaxglobal.com/miax_emerald_options_max_valid_qte_width_following_opng_option_classes_in_effect.xlsx
+nyse_excel_url = https://www.nyse.com/publicdocs/nyse/NYSE_Quarterly_Bid-Ask_Differentials_List.xlsx
+nasdaq_excel_url = https://www.nasdaq.com/docs/Quote-Spread-Parameter-Relief.xlsx
+nasdaq_excel_4x_url = https://www.nasdaq.com/docs/Quote-Spread-Parameter-Relief-4x.xlsx
+
+[monitor]
+# AIP is set at this fraction of the exchange-published maximum
+# (e.g. 0.9 = 10% below the limit, providing headroom before a breach)
+aip_ratio = 0.9
+# Default max width for symbols not listed in any exchange relief file
+default_max_width = 5.0
+# Nasdaq relief files list tickers only, with no explicit widths.
+# Two tiers of relief exist; set these to the widths published in the rule.
+nasdaq_relief_width = 20.0
+nasdaq_relief_4x_width = 40.0
+
+[redmine]
+# Set enabled = true and provide your Redmine URL + API key to have the script
+# auto-create a ticket whenever discrepancies are found.
+# API key: Redmine -> My Account -> API access key -> Show
+enabled = false
+url = https://your-redmine.yourcompany.com
+api_key = YOUR_API_KEY_HERE
+# Redmine project identifier (slug, not display name)
+project = compliance-ops
+# Redmine user ID to assign tickets to (0 = unassigned)
+assigned_to_id = 0
+# Priority: Low, Normal, High, Urgent, Immediate
+priority = High
+
+[logging]
+# Path to log file. Relative paths are resolved from the script's directory.
+log_file = exchange_width_monitor.log
+# Max size per log file before rotation (bytes). 10485760 = 10 MB.
+max_bytes = 10485760
+# Number of rotated backup files to keep.
+backup_count = 5
